@@ -1,13 +1,15 @@
 # PROJECT_CONSTRAINTS.md
 
-## 1. 总体约束
+本文件是项目统一约束手册。每次修改代码、脚本、数据流程、文档或 Git 状态前，必须先阅读并遵守本文件。
+
+## 1. 项目边界约束
 
 - 不要修改 RuView。
 - 不要修改 references 中的 RuView。
 - RuView 只作为算法思想参考。
 - 不接 RuView UI。
 - 不使用模拟数据冒充真实数据。
-- 没有真实 UDP 数据时只能显示 waiting for real packets。
+- 没有真实 UDP 数据时只能显示 `waiting for real packets`。
 - 不删除已有 sessions。
 - 不覆盖已有成功数据。
 - 不随意改固件参数。
@@ -17,7 +19,7 @@
 - 不在阶段 6 修改固件，除非用户明确要求。
 - 不要把 AP_TX 命名为 gateway，使用 anchor/coordinator/aggregator。
 
-## 2. 数据约束
+## 2. 数据采集与数据资产约束
 
 - raw 数据必须来自真实 UDP 5005。
 - raw JSONL 必须保留原始字段。
@@ -27,6 +29,9 @@
 - fixed128 数据必须记录 csi_original_len。
 - metadata 必须保存 label、session_id、时间、输出路径、节点统计、质量指标。
 - 失败 session 不删除，只标记 FAIL 或 excluded。
+- 禁止删除 sessions。
+- 禁止覆盖已有成功数据。
+- 禁止把失败数据伪装成成功数据或训练数据。
 
 ## 3. 阶段 6 采集约束
 
@@ -41,6 +46,7 @@
 - 每段必须生成 metadata。
 - 每段采完必须可以检查质量。
 - 失败 session 不进入训练集。
+- 阶段 6 默认不改固件；如需修改固件，必须先得到用户明确确认。
 
 ## 4. 质量验收约束
 
@@ -71,7 +77,34 @@
 
 如果涉及项目边界、禁止事项、数据质量规则变化，还必须更新 `PROJECT_CONSTRAINTS.md`。
 
-## 6. 终端使用约束
+## 6. Git/GitHub 开发流程约束
+
+- 每次开发前必须先运行：
+  - `git status`
+  - `git remote -v`
+  - `git branch --show-current`
+- 每次修改代码前，必须先阅读并遵守 `PROJECT_CONSTRAINTS.md`。
+- 每次完成一个可运行阶段后，必须检查 `git diff`。
+- 每次完成一个可运行阶段后，必须更新相关文档。
+- 每次完成一个可运行阶段后，必须 commit。
+- 网络正常且权限可用时，每次完成一个可运行阶段后必须 push 到 GitHub。
+- commit 前必须确认暂存内容只包含本次任务相关文件。
+- 工作区存在用户未确认的无关改动时，禁止擅自暂存、回滚或覆盖。
+- 禁止提交 `.venv`、`__pycache__`、`.env`、密钥、缓存、构建产物。
+- 禁止提交 ESP-IDF `build/` 目录和生成的二进制构建输出。
+- 禁止提交任何明文 token、密码、私钥、Wi-Fi 密码或其他敏感凭据。
+
+未经用户明确确认，禁止执行以下危险操作：
+
+- `git reset --hard`
+- `git clean -fd`
+- `git push --force`
+- `rm -rf`
+- 删除 sessions。
+- 覆盖已有成功数据。
+- 大范围删除、移动或重命名项目文件。
+
+## 7. 终端使用约束
 
 ESP-IDF PowerShell 用于：
 
@@ -88,7 +121,7 @@ ESP-IDF PowerShell 用于：
 - `python make_fixed_csi.py`
 - `python extract_features_dataset.py`
 
-## 7. 命名约束
+## 8. 命名约束
 
 - AP_TX 不叫 gateway。
 - 使用 AP_TX anchor / coordinator / aggregator。
