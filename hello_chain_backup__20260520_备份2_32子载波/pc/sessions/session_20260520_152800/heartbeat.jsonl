@@ -1,0 +1,2 @@
+{"type":"heartbeat","node_id":2,"seq":3,"timestamp_us":11427269,"rx_mac":"E8:F6:0A:D6:94:B4","source_mac":"E8:F6:0A:D6:94:B4","_pc_time_ms":1779262097764,"_pc_iso":"2026-05-20T15:28:17.764","_udp_from_ip":"192.168.4.1","_udp_from_port":50916,"_session_id":"session_20260520_152800"}
+{"type":"heartbeat","node_id":2,"seq":4,"timestamp_us":21427269,"rx_mac":"E8:F6:0A:D6:94:B4","source_mac":"E8:F6:0A:D6:94:B4","_pc_time_ms":1779262107758,"_pc_iso":"2026-05-20T15:28:27.758","_udp_from_ip":"192.168.4.1","_udp_from_port":50916,"_session_id":"session_20260520_152800"}

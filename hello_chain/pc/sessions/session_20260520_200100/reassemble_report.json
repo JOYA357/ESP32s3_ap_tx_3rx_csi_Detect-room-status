@@ -1,0 +1,20 @@
+{
+  "session_dir": "sessions\\session_20260520_200100",
+  "raw_csi_path": "sessions\\session_20260520_200100\\raw_csi.jsonl",
+  "out_path": "sessions\\session_20260520_200100\\raw_csi_reassembled.jsonl",
+  "total_frag_packets": 236,
+  "total_sample_groups": 235,
+  "complete_samples": 235,
+  "incomplete_samples": 0,
+  "complete_by_node": {
+    "1": 67,
+    "2": 98,
+    "3": 70
+  },
+  "incomplete_by_node": {},
+  "duplicate_frags": 0,
+  "frag_count_distribution": {
+    "1": 234,
+    "2": 1
+  }
+}

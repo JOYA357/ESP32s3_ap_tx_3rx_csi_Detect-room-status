@@ -1,0 +1,17 @@
+# ESP-IDF build output
+build/
+**/build/
+
+# Generated config backups
+sdkconfig.old
+**/sdkconfig.old
+
+# Local editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local Python cache
+__pycache__/
+*.py[cod]

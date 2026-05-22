@@ -1,0 +1,18 @@
+{
+  "session_id": "session_20260520_190638",
+  "label": "test_clean_ap_tx_csi",
+  "created_at": "2026-05-20T19:06:38",
+  "udp_ip": "0.0.0.0",
+  "udp_port": 5005,
+  "wifi_ssid": "CSI_AP_TX",
+  "wifi_channel": 6,
+  "ap_tx_mac": "AC:A7:04:30:B6:E1",
+  "expected_node_ids": [
+    1,
+    2,
+    3
+  ],
+  "csi_len_expected": 64,
+  "topology": "RX1/RX2/RX3 -> ESP-NOW -> AP_TX -> UDP -> PC",
+  "notes": "AP_TX SoftAP + sensing anchor; RX filters AP_TX MAC; PC saves JSONL."
+}

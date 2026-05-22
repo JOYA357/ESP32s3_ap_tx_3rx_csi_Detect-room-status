@@ -1,0 +1,14 @@
+{
+  "session_dir": "sessions\\session_20260520_193846",
+  "input": "sessions\\session_20260520_193846\\raw_csi_reassembled.jsonl",
+  "output": "sessions\\session_20260520_193846\\raw_csi_fixed128.jsonl",
+  "fixed_len": 128,
+  "count": 311,
+  "original_len_count": {
+    "128": 311
+  },
+  "node_count": {
+    "2": 150,
+    "3": 161
+  }
+}
